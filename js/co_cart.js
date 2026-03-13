@@ -54,8 +54,25 @@ function calcCart() {
 
    // Initial cost = model cost X quantity
    var initialCost =modelCost*quantity;
-   
-   console.log(quantity);
+
+   orderForm.elements.orderCost.value = formatUSCurrency(initialCost)
+
+   var shippingCost = orderForm.querySelector('input[name="shipping"]:checked').value*quantity
+   orderForm.elements.shippingCost.value = formatNumber(shippingCost, 2);
+
+   // Calculate the order subtotal
+   orderForm.elements.subTotal.value =  formatNumber(initialCost + shippingCost, 2);
+
+   // Calculate the sales tax
+   var salesTax = 0.05*(initialCost + shippingCost);
+   orderForm.elements.salesTax.value = formatNumber(salesTax, 2);
+
+   // Calculate the total cost
+   var cartTotal = initialCost + shippingCost + salesTax
+   orderForm.elements.cartTotal.value = formatUSCurrency(cartTotal);
+
+   // Store the order details
+   orderForm.elements.shippingType.value = document.querySelector('input[name="shipping"]:checked').nextSibling.nodeValue;
 
 }
 

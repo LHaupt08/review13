@@ -44,14 +44,60 @@
 
 */
 
+window.addEventListener("load", function(){
+
+   // Retrieve the field/value pairs from the URL
+   var orderData = location.search.slice(1);
+   orderData = orderData.replace(/\+/g," ");
+   orderData = decodeURIComponent(orderData);
+
+   var orderFields = orderData.split(/[&=]/g);
+   
+   document.forms.order.elements.modelName.value = orderFields[3];
+   document.forms.order.elements.modelQty.value = orderFields[5];
+   document.forms.order.elements.orderCost.value = orderFields[7];
+   document.forms.order.elements.shippingType.value = orderFields[9];
+   document.forms.order.elements.shippingCost.value = orderFields[13];
+   document.forms.order.elements.subTotal.value = orderFields[15];
+   document.forms.order.elements.salesTax.value = orderFields[17];
+   document.forms.order.elements.cartTotal.value = orderFields[19];
+
+   console.log(orderFields);
+
+});
+
+window.addEventListener("load", function() {
+   document.getElementById("subButton").onclick = runSubmit;
+   document.getElementById("cardHolder").oninput = validateName;
+   document.getElementById("cardNumber").oninput = validateNumber;
+   document.getElementById("expDate").onchange = validateDate;
+   document.getElementById("cvc").oninput = validateCVC;
+});
+
+function runSubmit() {
+   validateName();
+   validateCredit();
+   validateNumber();
+   validateDate();
+   validateCVC();
+}
 
 
 
 
+function validateDate() {
 
+   var expDate = document.getElementById("expDate");
+   
+   if (expDate.validity.valueMissing){
+      expDate.setCustomValidity("Enter the expiration date");
+   } else if (/^(0[1-9]|1[0-2])\/20[12]\d$/.test(expDate.value) === false) {
+      expDate.setCustomValidity("Enter a valid expiration date");
+   } else {
+      expDate.setCustomValidity("");
+   }
 
-
-
+}
 
 
 
@@ -66,7 +112,7 @@ function validateName() {
    }
 }
 
-
+// Valid Test Value: 6011280768434856
 function validateCredit() {
    var creditCard = document.forms.credit.elements.company[0];
    if (creditCard.validity.valueMissing) {
